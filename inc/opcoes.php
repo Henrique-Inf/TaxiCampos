@@ -13,4 +13,4 @@
 
 declare(strict_types=1);
 
-const TAXI_MOSTRAR_TAXISTAS = false;
+const TAXI_MOSTRAR_TAXISTAS = true;
