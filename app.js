@@ -297,10 +297,12 @@
         '<div class="acoes">' +
           (whats
             ? '<a class="btn btn--whats" href="' + esc(whats) + '" target="_blank" rel="noopener" ' +
+              (t.id ? 'data-chamada="whatsapp" data-alvo="' + esc(t.id) + '" ' : "") +
               'aria-label="Chamar ' + esc(t.nome) + ' no WhatsApp">' + ICONE_WHATS + "<span>WhatsApp</span></a>"
             : "") +
           (tel
-            ? '<a class="btn btn--amarelo" href="' + esc(tel) + '" aria-label="Ligar para ' + esc(t.nome) + '">' +
+            ? '<a class="btn btn--amarelo" href="' + esc(tel) + '" aria-label="Ligar para ' + esc(t.nome) + '" ' +
+              (t.id ? 'data-chamada="ligar" data-alvo="' + esc(t.id) + '"' : "") + ">" +
               ICONE_TEL + "<span>Ligar</span></a>"
             : "") +
         "</div>" +
@@ -898,6 +900,36 @@
     img.replaceWith(span);
   }, true);
 
+
+  /* ---------- contador de chamadas (só na versão com banco de dados) ---------- */
+  // Avisa o servidor que tocaram em WhatsApp/Ligar ou leram o QR Code de um ponto.
+  // Não manda nada de quem tocou: só o tipo e o taxista ou ponto.
+  function registrarChamada(tipo, alvo) {
+    if (!dados.contador || !alvo) return;
+    var corpo = new URLSearchParams({ tipo: tipo, alvo: String(alvo) });
+    try {
+      if (navigator.sendBeacon && navigator.sendBeacon("registrar.php", corpo)) return;
+    } catch (e) { /* segue para o fetch */ }
+    try {
+      fetch("registrar.php", { method: "POST", body: corpo, keepalive: true, credentials: "same-origin" })
+        .catch(function () {});
+    } catch (e) { /* sem contador, sem problema */ }
+  }
+
+  document.addEventListener("click", function (e) {
+    var botao = e.target.closest("[data-chamada]");
+    if (botao) registrarChamada(botao.getAttribute("data-chamada"), botao.getAttribute("data-alvo"));
+  });
+
+  // Cartaz do ponto: o QR Code abre taxicampos.com.br/?qr=<ponto>#/ponto/<ponto>
+  (function () {
+    var qr = null;
+    try { qr = new URLSearchParams(location.search).get("qr"); } catch (e) { /* navegador antigo */ }
+    if (!qr) return;
+    registrarChamada("qr", qr);
+    // tira o ?qr= do endereço: atualizar a página ou compartilhar o link não conta de novo
+    try { history.replaceState(null, "", location.pathname + location.hash); } catch (e) { /* tudo bem */ }
+  })();
 
   window.addEventListener("hashchange", rotear);
   rotear();
