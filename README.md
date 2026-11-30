@@ -60,6 +60,12 @@ O instalador descompacta o site, grava o `inc/config.php`, cria as tabelas, impo
 
 PHP 8.0 ou mais novo, com PDO MySQL e ZipArchive, MySQL 5.7+ ou MariaDB 10.3+, e Apache com `.htaccess`.
 
+## Contador de chamadas
+
+Cada toque em **WhatsApp** ou **Ligar** de um taxista, e cada leitura do QR Code do cartaz de um ponto (`?qr=<ponto>`), vira uma linha na tabela `chamadas`: só o tipo, o taxista/ponto e a hora. Nada de quem tocou é guardado. O mesmo botão no mesmo aparelho conta uma vez a cada 10 minutos, e cada aparelho conta no máximo 60 vezes por dia (controle com uma marca embaralhada que muda todo dia e some em 2 dias, tabela `chamadas_controle`). As tabelas são criadas sozinhas no primeiro uso.
+
+Os números ficam em **`/relatorio.php`**, que pede a senha do banco de dados.
+
 ## Esconder ou mostrar os taxistas
 
 Em `inc/opcoes.php`, `TAXI_MOSTRAR_TAXISTAS = false` mostra só os pontos: nome e telefone dos taxistas nem saem do servidor, mas continuam guardados no banco. Troque para `true` e publique para mostrar de novo.

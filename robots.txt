@@ -1,4 +1,6 @@
 User-agent: *
 Allow: /
+Disallow: /relatorio.php
+Disallow: /registrar.php
 
 Sitemap: https://taxicampos.com.br/sitemap.xml

@@ -82,3 +82,27 @@ CREATE TABLE IF NOT EXISTS usuarios (
   PRIMARY KEY (id),
   UNIQUE KEY uq_usuarios_usuario (usuario)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+-- Contador de chamadas: cada toque em WhatsApp/Ligar de um taxista e cada
+-- leitura do QR Code de um ponto. Não guarda nada de quem clicou.
+CREATE TABLE IF NOT EXISTS chamadas (
+  id            BIGINT UNSIGNED NOT NULL AUTO_INCREMENT,
+  tipo          VARCHAR(10)     NOT NULL,            -- whatsapp | ligar | qr
+  taxista_id    INT UNSIGNED    NULL,
+  ponto_id      INT UNSIGNED    NULL,
+  criado_em     DATETIME        NOT NULL,            -- horário de Brasília
+  PRIMARY KEY (id),
+  KEY ix_chamadas_data (criado_em),
+  KEY ix_chamadas_taxista (taxista_id, criado_em),
+  KEY ix_chamadas_ponto (ponto_id, criado_em)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+-- Controle contra contagem repetida/robôs. A "marca" é um código embaralhado
+-- que muda todo dia e não dá para transformar de volta em IP; apagada após 2 dias.
+CREATE TABLE IF NOT EXISTS chamadas_controle (
+  marca         CHAR(64)        NOT NULL,
+  contagem      INT UNSIGNED    NOT NULL DEFAULT 0,
+  ultimo        DATETIME        NOT NULL,
+  PRIMARY KEY (marca),
+  KEY ix_controle_ultimo (ultimo)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;

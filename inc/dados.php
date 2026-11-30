@@ -52,7 +52,7 @@ function taxi_carregar_dados(PDO $pdo): array
         ];
     }
 
-    $sql = 'SELECT ponto_id, nome, carro, telefone, whatsapp, foto
+    $sql = 'SELECT id, ponto_id, nome, carro, telefone, whatsapp, foto
               FROM taxistas WHERE ativo = 1 ORDER BY ponto_id, ordem, id';
     // com os taxistas escondidos, a consulta nem é feita: nada deles vai para a página
     foreach (TAXI_MOSTRAR_TAXISTAS ? $pdo->query($sql) : [] as $t) {
@@ -61,6 +61,7 @@ function taxi_carregar_dados(PDO $pdo): array
             continue; // taxista de ponto desativado
         }
         $taxista = [
+            'id'       => (int)$t['id'],   // usado só pelo contador de chamadas
             'nome'     => $t['nome'],
             'carro'    => $t['carro'],
             'telefone' => $t['telefone'],
@@ -87,6 +88,7 @@ function taxi_carregar_dados(PDO $pdo): array
         'pagamentoApoiador' => $cfg['pagamentoApoiador'] ?? new stdClass(),
         'contatoApoio'      => $cfg['contatoApoio'] ?? new stdClass(),
         'taxistasOcultos'   => !TAXI_MOSTRAR_TAXISTAS,
+        'contador'          => true,
         'pontos'            => $pontos,
         'apoiadores'        => $apoiadores,
     ];
