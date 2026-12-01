@@ -72,7 +72,14 @@ window.TAXI_DADOS = {
       "mapa": "",
       "lat": "-22.7383152",
       "lng": "-45.5919612",
-      "taxistas": []
+      "taxistas": [
+        {
+          "nome": "André Torquato",
+          "carro": "Gol branco",
+          "telefone": "(12) 99642-5403",
+          "foto": "fotos/andre-torquato.jpg"
+        }
+      ]
     },
     {
       "id": "novo",
