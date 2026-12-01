@@ -115,7 +115,7 @@
     return (
       '<div class="popup-ponto__rotulo">Ponto ' + esc(p.numero) + (regiaoDe(p) ? " · " + esc(regiaoDe(p)) : "") + "</div>" +
       '<div class="popup-ponto__nome">' + esc(nomeCurto(p)) + "</div>" +
-      (ocultos ? "" : '<div class="popup-ponto__qtd">' + plural(qtd, "taxista", "taxistas") + "</div>") +
+      (ocultos || !qtd ? "" : '<div class="popup-ponto__qtd">' + plural(qtd, "taxista", "taxistas") + "</div>") +
       '<div class="popup-ponto__acoes">' +
         '<a class="btn btn--amarelo" href="#/ponto/' + encodeURIComponent(p.id) + '">' + (ocultos ? "Ver ponto" : "Ver taxistas") + "</a>" +
         (chegar ? '<a class="btn btn--fantasma" href="' + esc(chegar) + '" target="_blank" rel="noopener">Como chegar</a>' : "") +
@@ -263,7 +263,7 @@
         "<div>" +
           '<h3 class="ponto__nome">' + esc(nomeCurto(ponto)) + "</h3>" +
           '<div class="ponto__rodape">' +
-            "<span>" + (ocultos ? "Ver ponto" : plural(qtd, "taxista", "taxistas")) + "</span>" +
+            "<span>" + (ocultos || !qtd ? "Ver ponto" : plural(qtd, "taxista", "taxistas")) + "</span>" +
             '<span class="ponto__seta">' + ICONE_SETA + "</span>" +
           "</div>" +
         "</div>" +
@@ -631,7 +631,7 @@
           : taxistas.length
           ? '<div class="grade-taxistas">' +
             taxistas.map(function (t) { return cartaoTaxista(t, ponto, false); }).join("") + "</div>"
-          : '<p class="vazio">Nenhum taxista cadastrado neste ponto.</p>') +
+          : '<p class="vazio">Os taxistas deste ponto estão chegando ao site. Em breve eles aparecem aqui.</p>') +
         chamadaTaxista(ponto) +
       "</section>";
   }

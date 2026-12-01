@@ -39,38 +39,7 @@
       "lat": "-22.7389428",
       "lng": "-45.5925293",
       "ordem": 10,
-      "taxistas": [
-        {
-          "nome": "Taxista 1",
-          "carro": "",
-          "telefone": "(12) 98820-1858",
-          "foto": ""
-        },
-        {
-          "nome": "Taxista 2",
-          "carro": "",
-          "telefone": "(12) 98820-1858",
-          "foto": ""
-        },
-        {
-          "nome": "Taxista 3",
-          "carro": "",
-          "telefone": "(12) 98820-1858",
-          "foto": ""
-        },
-        {
-          "nome": "Taxista 4",
-          "carro": "",
-          "telefone": "(12) 98820-1858",
-          "foto": ""
-        },
-        {
-          "nome": "Taxista 5",
-          "carro": "",
-          "telefone": "(12) 98820-1858",
-          "foto": ""
-        }
-      ]
+      "taxistas": []
     },
     {
       "slug": "elite",
@@ -83,38 +52,7 @@
       "lat": "-22.7383152",
       "lng": "-45.5919612",
       "ordem": 20,
-      "taxistas": [
-        {
-          "nome": "Taxista 1",
-          "carro": "",
-          "telefone": "(12) 98820-1858",
-          "foto": ""
-        },
-        {
-          "nome": "Taxista 2",
-          "carro": "",
-          "telefone": "(12) 98820-1858",
-          "foto": ""
-        },
-        {
-          "nome": "Taxista 3",
-          "carro": "",
-          "telefone": "(12) 98820-1858",
-          "foto": ""
-        },
-        {
-          "nome": "Taxista 4",
-          "carro": "",
-          "telefone": "(12) 98820-1858",
-          "foto": ""
-        },
-        {
-          "nome": "Taxista 5",
-          "carro": "",
-          "telefone": "(12) 98820-1858",
-          "foto": ""
-        }
-      ]
+      "taxistas": []
     },
     {
       "slug": "novo",
@@ -127,38 +65,7 @@
       "lat": "-22.7369959",
       "lng": "-45.5906476",
       "ordem": 30,
-      "taxistas": [
-        {
-          "nome": "Taxista 1",
-          "carro": "",
-          "telefone": "(12) 98820-1858",
-          "foto": ""
-        },
-        {
-          "nome": "Taxista 2",
-          "carro": "",
-          "telefone": "(12) 98820-1858",
-          "foto": ""
-        },
-        {
-          "nome": "Taxista 3",
-          "carro": "",
-          "telefone": "(12) 98820-1858",
-          "foto": ""
-        },
-        {
-          "nome": "Taxista 4",
-          "carro": "",
-          "telefone": "(12) 98820-1858",
-          "foto": ""
-        },
-        {
-          "nome": "Taxista 5",
-          "carro": "",
-          "telefone": "(12) 98820-1858",
-          "foto": ""
-        }
-      ]
+      "taxistas": []
     },
     {
       "slug": "pao-de-acucar",
@@ -171,38 +78,7 @@
       "lat": "-22.7361998",
       "lng": "-45.5885032",
       "ordem": 40,
-      "taxistas": [
-        {
-          "nome": "Taxista 1",
-          "carro": "",
-          "telefone": "(12) 98820-1858",
-          "foto": ""
-        },
-        {
-          "nome": "Taxista 2",
-          "carro": "",
-          "telefone": "(12) 98820-1858",
-          "foto": ""
-        },
-        {
-          "nome": "Taxista 3",
-          "carro": "",
-          "telefone": "(12) 98820-1858",
-          "foto": ""
-        },
-        {
-          "nome": "Taxista 4",
-          "carro": "",
-          "telefone": "(12) 98820-1858",
-          "foto": ""
-        },
-        {
-          "nome": "Taxista 5",
-          "carro": "",
-          "telefone": "(12) 98820-1858",
-          "foto": ""
-        }
-      ]
+      "taxistas": []
     },
     {
       "slug": "piratininga",
@@ -215,38 +91,7 @@
       "lat": "-22.7434970",
       "lng": "-45.5964445",
       "ordem": 50,
-      "taxistas": [
-        {
-          "nome": "Taxista 1",
-          "carro": "",
-          "telefone": "(12) 98820-1858",
-          "foto": ""
-        },
-        {
-          "nome": "Taxista 2",
-          "carro": "",
-          "telefone": "(12) 98820-1858",
-          "foto": ""
-        },
-        {
-          "nome": "Taxista 3",
-          "carro": "",
-          "telefone": "(12) 98820-1858",
-          "foto": ""
-        },
-        {
-          "nome": "Taxista 4",
-          "carro": "",
-          "telefone": "(12) 98820-1858",
-          "foto": ""
-        },
-        {
-          "nome": "Taxista 5",
-          "carro": "",
-          "telefone": "(12) 98820-1858",
-          "foto": ""
-        }
-      ]
+      "taxistas": []
     },
     {
       "slug": "jordanense",
@@ -259,38 +104,7 @@
       "lat": "-22.7416045",
       "lng": "-45.5948344",
       "ordem": 60,
-      "taxistas": [
-        {
-          "nome": "Taxista 1",
-          "carro": "",
-          "telefone": "(12) 98820-1858",
-          "foto": ""
-        },
-        {
-          "nome": "Taxista 2",
-          "carro": "",
-          "telefone": "(12) 98820-1858",
-          "foto": ""
-        },
-        {
-          "nome": "Taxista 3",
-          "carro": "",
-          "telefone": "(12) 98820-1858",
-          "foto": ""
-        },
-        {
-          "nome": "Taxista 4",
-          "carro": "",
-          "telefone": "(12) 98820-1858",
-          "foto": ""
-        },
-        {
-          "nome": "Taxista 5",
-          "carro": "",
-          "telefone": "(12) 98820-1858",
-          "foto": ""
-        }
-      ]
+      "taxistas": []
     },
     {
       "slug": "jaguaribe",
@@ -305,33 +119,9 @@
       "ordem": 70,
       "taxistas": [
         {
-          "nome": "Taxista 1",
-          "carro": "",
-          "telefone": "(12) 98820-1858",
-          "foto": ""
-        },
-        {
-          "nome": "Taxista 2",
-          "carro": "",
-          "telefone": "(12) 98820-1858",
-          "foto": ""
-        },
-        {
-          "nome": "Taxista 3",
-          "carro": "",
-          "telefone": "(12) 98820-1858",
-          "foto": ""
-        },
-        {
-          "nome": "Taxista 4",
-          "carro": "",
-          "telefone": "(12) 98820-1858",
-          "foto": ""
-        },
-        {
-          "nome": "Taxista 5",
-          "carro": "",
-          "telefone": "(12) 98820-1858",
+          "nome": "Robson Tadeu",
+          "carro": "Onix Sedan prata",
+          "telefone": "(12) 99605-6692",
           "foto": ""
         }
       ]
@@ -347,38 +137,7 @@
       "lat": "-22.7247746",
       "lng": "-45.5801103",
       "ordem": 80,
-      "taxistas": [
-        {
-          "nome": "Taxista 1",
-          "carro": "",
-          "telefone": "(12) 98820-1858",
-          "foto": ""
-        },
-        {
-          "nome": "Taxista 2",
-          "carro": "",
-          "telefone": "(12) 98820-1858",
-          "foto": ""
-        },
-        {
-          "nome": "Taxista 3",
-          "carro": "",
-          "telefone": "(12) 98820-1858",
-          "foto": ""
-        },
-        {
-          "nome": "Taxista 4",
-          "carro": "",
-          "telefone": "(12) 98820-1858",
-          "foto": ""
-        },
-        {
-          "nome": "Taxista 5",
-          "carro": "",
-          "telefone": "(12) 98820-1858",
-          "foto": ""
-        }
-      ]
+      "taxistas": []
     },
     {
       "slug": "capivari",
@@ -391,38 +150,7 @@
       "lat": "-22.7183652",
       "lng": "-45.5668894",
       "ordem": 90,
-      "taxistas": [
-        {
-          "nome": "Taxista 1",
-          "carro": "",
-          "telefone": "(12) 98820-1858",
-          "foto": ""
-        },
-        {
-          "nome": "Taxista 2",
-          "carro": "",
-          "telefone": "(12) 98820-1858",
-          "foto": ""
-        },
-        {
-          "nome": "Taxista 3",
-          "carro": "",
-          "telefone": "(12) 98820-1858",
-          "foto": ""
-        },
-        {
-          "nome": "Taxista 4",
-          "carro": "",
-          "telefone": "(12) 98820-1858",
-          "foto": ""
-        },
-        {
-          "nome": "Taxista 5",
-          "carro": "",
-          "telefone": "(12) 98820-1858",
-          "foto": ""
-        }
-      ]
+      "taxistas": []
     }
   ],
   "apoiadores": [

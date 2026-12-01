@@ -12,6 +12,7 @@ const TAXI_TELEFONE_EXEMPLO = '(12) 98820-1858';
 function taxi_rodar_migracoes(PDO $pdo): void
 {
     taxi_migracao($pdo, 'taxistas-exemplo-2026-12', 'taxi_migracao_taxistas_exemplo');
+    taxi_migracao($pdo, 'tira-exemplos-e-robson-2026-12', 'taxi_migracao_tira_exemplos_e_robson');
 }
 
 function taxi_migracao(PDO $pdo, string $nome, callable $fazer): void
@@ -59,4 +60,46 @@ function taxi_migracao_taxistas_exemplo(PDO $pdo): array
         }
     }
     return ['escondidos' => $escondidos, 'criados' => $criados, 'em' => date('c')];
+}
+
+/*
+ * Tira os taxistas de exemplo (e os toques de teste deles no contador)
+ * e coloca o primeiro taxista de verdade: Robson Tadeu, Ponto Jaguaribe.
+ */
+function taxi_migracao_tira_exemplos_e_robson(PDO $pdo): array
+{
+    // os exemplos criados pela migração anterior, mais qualquer "Taxista N" com o telefone de exemplo
+    $st = $pdo->prepare('SELECT valor FROM configuracoes WHERE chave = ?');
+    $st->execute(['migracao:taxistas-exemplo-2026-12']);
+    $anterior = json_decode((string)$st->fetchColumn(), true) ?: [];
+    $ids = array_map('intval', $anterior['criados'] ?? []);
+
+    $st = $pdo->prepare("SELECT id FROM taxistas WHERE telefone = ? AND nome REGEXP '^Taxista [0-9]+$'");
+    $st->execute([TAXI_TELEFONE_EXEMPLO]);
+    $ids = array_values(array_unique(array_merge($ids, array_map('intval', $st->fetchAll(PDO::FETCH_COLUMN)))));
+
+    $toques = 0;
+    if ($ids) {
+        $lista = implode(',', $ids); // só inteiros
+        try {
+            $toques = $pdo->exec("DELETE FROM chamadas WHERE taxista_id IN ($lista)");
+        } catch (PDOException $e) {
+            if ($e->getCode() !== '42S02') { throw $e; } // sem tabela do contador ainda: nada a apagar
+        }
+        $pdo->exec("DELETE FROM taxistas WHERE id IN ($lista)");
+    }
+
+    // Robson Tadeu — Ponto Jaguaribe
+    $ponto = $pdo->prepare('SELECT id FROM pontos WHERE slug = ?');
+    $ponto->execute(['jaguaribe']);
+    $pontoId = (int)$ponto->fetchColumn();
+    $robson = null;
+    if ($pontoId) {
+        $pdo->prepare("INSERT INTO taxistas (ponto_id, nome, carro, telefone, whatsapp, foto, ordem, ativo)
+                       VALUES (?, 'Robson Tadeu', 'Onix Sedan prata', '(12) 99605-6692', '', '', 1, 1)")
+            ->execute([$pontoId]);
+        $robson = (int)$pdo->lastInsertId();
+    }
+
+    return ['exemplos_apagados' => $ids, 'toques_de_teste_apagados' => $toques, 'robson' => $robson, 'em' => date('c')];
 }
