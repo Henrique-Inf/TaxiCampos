@@ -78,6 +78,12 @@ window.TAXI_DADOS = {
           "carro": "Gol branco",
           "telefone": "(12) 99642-5403",
           "foto": "fotos/andre-torquato.jpg"
+        },
+        {
+          "nome": "Octacilio Táxi",
+          "carro": "Duster branca",
+          "telefone": "(12) 99758-0035",
+          "foto": "fotos/octacilio-taxi.jpg"
         }
       ]
     },
