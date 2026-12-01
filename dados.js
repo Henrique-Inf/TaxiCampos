@@ -137,7 +137,7 @@ window.TAXI_DADOS = {
           "nome": "Robson Tadeu",
           "carro": "Onix Sedan prata",
           "telefone": "(12) 99605-6692",
-          "foto": ""
+          "foto": "fotos/robson-tadeu.jpg"
         }
       ]
     },
