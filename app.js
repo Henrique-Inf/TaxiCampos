@@ -755,12 +755,10 @@
     var codigo = codigoPix(cfg);
     var valorTexto = "R$ " + (parseFloat(String(cfg.valor).replace(",", ".")) || 0).toFixed(2).replace(".", ",");
 
-    var opcoes = paraApoiador ? "" : '<option value="">Escolha seu nome</option>' + pontos.map(function (p) {
-      var nomes = (p.taxistas || []).slice().sort(function (x, y) { return x.nome.localeCompare(y.nome, "pt-BR"); });
-      return '<optgroup label="' + esc("Ponto " + p.numero + " · " + nomeCurto(p)) + '">' +
-        nomes.map(function (t) {
-          return '<option value="' + esc(t.nome + "|" + p.nome) + '">' + esc(t.nome) + "</option>";
-        }).join("") + "</optgroup>";
+    // O taxista escreve o nome e escolhe o ponto (quem está entrando agora ainda não aparece no site)
+    var opcoesPonto = '<option value="">Escolha seu ponto</option>' + pontos.map(function (p) {
+      var rotulo = "Ponto " + p.numero + " · " + nomeCurto(p);
+      return '<option value="' + esc(rotulo) + '">' + esc(rotulo) + "</option>";
     }).join("");
 
     app.innerHTML =
@@ -798,13 +796,11 @@
             ? "<p>Escreva o nome da sua empresa e envie o comprovante pelo WhatsApp. Assim a gente sabe quem pagou.</p>" +
               '<label for="quem" class="sr-only">Nome da empresa</label>' +
               '<input id="quem" type="text" placeholder="Nome da empresa" autocomplete="organization" maxlength="80">'
-            : ocultos
-            ? "<p>Escreva seu nome e seu ponto e envie o comprovante pelo WhatsApp. Assim a gente sabe quem pagou.</p>" +
-              '<label for="quem" class="sr-only">Seu nome e ponto</label>' +
-              '<input id="quem" type="text" placeholder="Seu nome e ponto" autocomplete="name" maxlength="80">'
-            : "<p>Escolha seu nome e envie o comprovante pelo WhatsApp. Assim a gente sabe quem pagou.</p>" +
+            : "<p>Escreva seu nome, escolha seu ponto e envie o comprovante pelo WhatsApp. Assim a gente sabe quem pagou.</p>" +
               '<label for="quem" class="sr-only">Seu nome</label>' +
-              '<select id="quem">' + opcoes + "</select>") +
+              '<input id="quem" type="text" placeholder="Seu nome" autocomplete="name" maxlength="80">' +
+              '<label for="ponto-quem" class="sr-only">Seu ponto</label>' +
+              '<select id="ponto-quem">' + opcoesPonto + "</select>") +
           '<button type="submit" class="btn btn--whats">' + ICONE_WHATS + "<span>Enviar comprovante</span></button>" +
           '<p class="pix__aviso" id="aviso-comprovante" role="status"></p>' +
         "</form>" +
@@ -824,10 +820,12 @@
     document.getElementById("form-comprovante").addEventListener("submit", function (e) {
       e.preventDefault();
       var escolha = document.getElementById("quem").value.trim();
+      var campoPonto = document.getElementById("ponto-quem");
+      var pontoEscolhido = campoPonto ? campoPonto.value : "";
       var avisoC = document.getElementById("aviso-comprovante");
-      if (!escolha) {
+      if (!escolha || (!paraApoiador && !pontoEscolhido)) {
         avisoC.classList.add("alerta");
-        avisar(avisoC, paraApoiador ? "Escreva o nome da sua empresa." : ocultos ? "Escreva seu nome e seu ponto." : "Escolha seu nome na lista.");
+        avisar(avisoC, paraApoiador ? "Escreva o nome da sua empresa." : !escolha ? "Escreva seu nome." : "Escolha seu ponto.");
         return;
       }
       avisoC.textContent = "";
@@ -837,10 +835,8 @@
         msg = "Olá! Paguei o apoio anual do TaxiCampos (" + valorTexto + ").\n" +
           "Empresa: " + escolha + "\nSegue o comprovante:";
       } else {
-        var partes = escolha.split("|");
         msg = "Olá! Paguei a mensalidade do TaxiCampos (" + valorTexto + ").\n" +
-          (ocultos ? "Taxista e ponto: " + escolha : "Taxista: " + partes[0] + "\nPonto: " + partes[1]) +
-          "\nSegue o comprovante:";
+          "Taxista: " + escolha + "\nPonto: " + pontoEscolhido + "\nSegue o comprovante:";
       }
       window.open("https://wa.me/" + numero + "?text=" + encodeURIComponent(msg), "_blank", "noopener");
     });
