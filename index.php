@@ -128,6 +128,7 @@ header('Content-Type: text/html; charset=utf-8');
     </a>
     <nav class="nav__links">
       <a href="#/sobre" class="nav__link">Sobre nós</a>
+      <a href="#/" class="nav__link" data-sou-taxista aria-label="Sou taxista e quero estar no site (abre o WhatsApp)">Sou taxista</a>
       <a href="#/apoiadores" class="nav__link">Apoiadores</a>
       <a href="#/" class="nav__botao" data-rolar="pontos">Pontos</a>
     </nav>

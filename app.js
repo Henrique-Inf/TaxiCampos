@@ -486,8 +486,7 @@
             : "<li><b>2</b><h3>Escolha o taxista</h3><p>Cada ponto mostra os taxistas que trabalham ali, com nome e telefone.</p></li>" +
               "<li><b>3</b><h3>Chame</h3><p>Toque no WhatsApp e a mensagem já vai pronta. Ou ligue direto.</p></li>") +
         "</ol>" +
-      "</section>" +
-      '<section class="secao">' + chamadaTaxista(null) + "</section>";
+      "</section>";
 
     var campo = document.getElementById("busca");
     var resultados = document.getElementById("resultados");
@@ -957,6 +956,17 @@
     registrarChamada("qr", qr);
     // tira o ?qr= do endereço: atualizar a página ou compartilhar o link não conta de novo
     try { history.replaceState(null, "", location.pathname + location.hash); } catch (e) { /* tudo bem */ }
+  })();
+
+  // "Sou taxista" no menu do topo: abre o WhatsApp do TaxiCampos com a mensagem pronta
+  (function () {
+    var link = linkSerTaxista(null);
+    document.querySelectorAll("[data-sou-taxista]").forEach(function (a) {
+      if (!link) { a.hidden = true; return; }
+      a.href = link;
+      a.target = "_blank";
+      a.rel = "noopener";
+    });
   })();
 
   window.addEventListener("hashchange", rotear);
