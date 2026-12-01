@@ -16,6 +16,8 @@ function taxi_rodar_migracoes(PDO $pdo): void
     taxi_migracao($pdo, 'foto-robson-2026-12', 'taxi_migracao_foto_robson');
     taxi_migracao($pdo, 'andre-torquato-2026-12', fn(PDO $pdo) => taxi_adicionar_taxista(
         $pdo, 'elite', 'André Torquato', 'Gol branco', '(12) 99642-5403', 'fotos/andre-torquato.jpg'));
+    taxi_migracao($pdo, 'octacilio-taxi-2026-12', fn(PDO $pdo) => taxi_adicionar_taxista(
+        $pdo, 'elite', 'Octacilio Táxi', 'Duster branca', '(12) 99758-0035', 'fotos/octacilio-taxi.jpg'));
 }
 
 function taxi_migracao(PDO $pdo, string $nome, callable $fazer): void
