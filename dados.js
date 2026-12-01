@@ -41,15 +41,15 @@
  */
 
 window.TAXI_DADOS = {
-  cidade: "Campos do Jordão",
-  dddPadrao: "12",
-  // Ordem em que as regiões aparecem no site (regiões fora desta lista vêm depois)
-  regioes: ["Abernéssia", "Jaguaribe", "Capivari"],
-
-  mensagemWhatsapp:
-    "Olá, {nome}! Peguei seu contato no TaxiCampos ({ponto}) e gostaria de solicitar uma corrida.",
-
-  pontos: [
+  "cidade": "Campos do Jordão",
+  "dddPadrao": "12",
+  "regioes": [
+    "Abernéssia",
+    "Jaguaribe",
+    "Capivari"
+  ],
+  "mensagemWhatsapp": "Olá, {nome}! Peguei seu contato no TaxiCampos ({ponto}) e gostaria de solicitar uma corrida.",
+  "pontos": [
     {
       "id": "avenida",
       "numero": "01",
@@ -62,45 +62,33 @@ window.TAXI_DADOS = {
       "lng": "-45.5925293",
       "taxistas": [
         {
-          "nome": "Elias Santos",
+          "nome": "Taxista 1",
           "carro": "",
-          "telefone": "(12) 99679-4264",
+          "telefone": "(12) 98820-1858",
           "foto": ""
         },
         {
-          "nome": "Felipe",
+          "nome": "Taxista 2",
           "carro": "",
-          "telefone": "(12) 99706-8188",
+          "telefone": "(12) 98820-1858",
           "foto": ""
         },
         {
-          "nome": "Ismael Táxi",
+          "nome": "Taxista 3",
           "carro": "",
-          "telefone": "(12) 99613-0732",
+          "telefone": "(12) 98820-1858",
           "foto": ""
         },
         {
-          "nome": "Luís Gustavo",
+          "nome": "Taxista 4",
           "carro": "",
-          "telefone": "(12) 99764-6748",
+          "telefone": "(12) 98820-1858",
           "foto": ""
         },
         {
-          "nome": "Manoel",
+          "nome": "Taxista 5",
           "carro": "",
-          "telefone": "(12) 98200-9814",
-          "foto": ""
-        },
-        {
-          "nome": "Ricardo",
-          "carro": "",
-          "telefone": "(12) 99674-6899",
-          "foto": ""
-        },
-        {
-          "nome": "Zenildo Táxi",
-          "carro": "",
-          "telefone": "(12) 99743-2078",
+          "telefone": "(12) 98820-1858",
           "foto": ""
         }
       ]
@@ -117,21 +105,33 @@ window.TAXI_DADOS = {
       "lng": "-45.5919612",
       "taxistas": [
         {
-          "nome": "Carlinhos 🚖",
+          "nome": "Taxista 1",
           "carro": "",
-          "telefone": "(12) 99772-4620",
+          "telefone": "(12) 98820-1858",
           "foto": ""
         },
         {
-          "nome": "Ivan (Brad Pitt)",
+          "nome": "Taxista 2",
           "carro": "",
-          "telefone": "(12) 98193-1593",
+          "telefone": "(12) 98820-1858",
           "foto": ""
         },
         {
-          "nome": "Régis Cruz",
+          "nome": "Taxista 3",
           "carro": "",
-          "telefone": "(12) 99722-3121",
+          "telefone": "(12) 98820-1858",
+          "foto": ""
+        },
+        {
+          "nome": "Taxista 4",
+          "carro": "",
+          "telefone": "(12) 98820-1858",
+          "foto": ""
+        },
+        {
+          "nome": "Taxista 5",
+          "carro": "",
+          "telefone": "(12) 98820-1858",
           "foto": ""
         }
       ]
@@ -148,39 +148,33 @@ window.TAXI_DADOS = {
       "lng": "-45.5906476",
       "taxistas": [
         {
-          "nome": "Alison Mello",
+          "nome": "Taxista 1",
           "carro": "",
-          "telefone": "(12) 99774-3563",
+          "telefone": "(12) 98820-1858",
           "foto": ""
         },
         {
-          "nome": "André Mello",
+          "nome": "Taxista 2",
           "carro": "",
-          "telefone": "(12) 99728-5903",
+          "telefone": "(12) 98820-1858",
           "foto": ""
         },
         {
-          "nome": "Enira",
+          "nome": "Taxista 3",
           "carro": "",
-          "telefone": "(12) 99736-6861",
+          "telefone": "(12) 98820-1858",
           "foto": ""
         },
         {
-          "nome": "Manoel",
+          "nome": "Taxista 4",
           "carro": "",
-          "telefone": "(12) 99727-8262",
+          "telefone": "(12) 98820-1858",
           "foto": ""
         },
         {
-          "nome": "Romualdo",
+          "nome": "Taxista 5",
           "carro": "",
-          "telefone": "(12) 99634-7736",
-          "foto": ""
-        },
-        {
-          "nome": "Zezinho",
-          "carro": "",
-          "telefone": "(12) 99769-1597",
+          "telefone": "(12) 98820-1858",
           "foto": ""
         }
       ]
@@ -197,21 +191,33 @@ window.TAXI_DADOS = {
       "lng": "-45.5885032",
       "taxistas": [
         {
-          "nome": "Bruno Dias",
+          "nome": "Taxista 1",
           "carro": "",
-          "telefone": "(12) 99682-4231",
+          "telefone": "(12) 98820-1858",
           "foto": ""
         },
         {
-          "nome": "Luiz Paulo",
+          "nome": "Taxista 2",
           "carro": "",
-          "telefone": "(12) 98231-9471",
+          "telefone": "(12) 98820-1858",
           "foto": ""
         },
         {
-          "nome": "Marcelo",
+          "nome": "Taxista 3",
           "carro": "",
-          "telefone": "(12) 99703-6527",
+          "telefone": "(12) 98820-1858",
+          "foto": ""
+        },
+        {
+          "nome": "Taxista 4",
+          "carro": "",
+          "telefone": "(12) 98820-1858",
+          "foto": ""
+        },
+        {
+          "nome": "Taxista 5",
+          "carro": "",
+          "telefone": "(12) 98820-1858",
           "foto": ""
         }
       ]
@@ -228,27 +234,33 @@ window.TAXI_DADOS = {
       "lng": "-45.5964445",
       "taxistas": [
         {
-          "nome": "Fábio Dias",
+          "nome": "Taxista 1",
           "carro": "",
-          "telefone": "(12) 99769-9744",
+          "telefone": "(12) 98820-1858",
           "foto": ""
         },
         {
-          "nome": "Flávio",
+          "nome": "Taxista 2",
           "carro": "",
-          "telefone": "(12) 99708-6543",
+          "telefone": "(12) 98820-1858",
           "foto": ""
         },
         {
-          "nome": "Thiago",
+          "nome": "Taxista 3",
           "carro": "",
-          "telefone": "(12) 98104-0585",
+          "telefone": "(12) 98820-1858",
           "foto": ""
         },
         {
-          "nome": "Guilherme (aux)",
+          "nome": "Taxista 4",
           "carro": "",
-          "telefone": "(12) 99624-6696",
+          "telefone": "(12) 98820-1858",
+          "foto": ""
+        },
+        {
+          "nome": "Taxista 5",
+          "carro": "",
+          "telefone": "(12) 98820-1858",
           "foto": ""
         }
       ]
@@ -265,51 +277,33 @@ window.TAXI_DADOS = {
       "lng": "-45.5948344",
       "taxistas": [
         {
-          "nome": "Ademir",
+          "nome": "Taxista 1",
           "carro": "",
-          "telefone": "(12) 99773-4045",
+          "telefone": "(12) 98820-1858",
           "foto": ""
         },
         {
-          "nome": "Alessandra",
+          "nome": "Taxista 2",
           "carro": "",
-          "telefone": "(12) 99118-2817",
+          "telefone": "(12) 98820-1858",
           "foto": ""
         },
         {
-          "nome": "Andre Negrini",
+          "nome": "Taxista 3",
           "carro": "",
-          "telefone": "(12) 99771-9496",
+          "telefone": "(12) 98820-1858",
           "foto": ""
         },
         {
-          "nome": "Leandro",
+          "nome": "Taxista 4",
           "carro": "",
-          "telefone": "(12) 99797-4663",
+          "telefone": "(12) 98820-1858",
           "foto": ""
         },
         {
-          "nome": "Lucas",
+          "nome": "Taxista 5",
           "carro": "",
-          "telefone": "(12) 99778-8378",
-          "foto": ""
-        },
-        {
-          "nome": "Eduardo",
-          "carro": "",
-          "telefone": "(12) 99708-1923",
-          "foto": ""
-        },
-        {
-          "nome": "Priscila",
-          "carro": "",
-          "telefone": "(12) 99742-2175",
-          "foto": ""
-        },
-        {
-          "nome": "Roque Martini",
-          "carro": "",
-          "telefone": "(12) 99739-5972",
+          "telefone": "(12) 98820-1858",
           "foto": ""
         }
       ]
@@ -326,39 +320,33 @@ window.TAXI_DADOS = {
       "lng": "-45.5823852",
       "taxistas": [
         {
-          "nome": "Caio Lúcio",
+          "nome": "Taxista 1",
           "carro": "",
-          "telefone": "(12) 99766-7846",
+          "telefone": "(12) 98820-1858",
           "foto": ""
         },
         {
-          "nome": "Danilo Quintanilha",
+          "nome": "Taxista 2",
           "carro": "",
-          "telefone": "(12) 99623-8237",
+          "telefone": "(12) 98820-1858",
           "foto": ""
         },
         {
-          "nome": "Eleno Martini",
+          "nome": "Taxista 3",
           "carro": "",
-          "telefone": "(12) 99774-4510",
+          "telefone": "(12) 98820-1858",
           "foto": ""
         },
         {
-          "nome": "Matheus Martini",
+          "nome": "Taxista 4",
           "carro": "",
-          "telefone": "(12) 99662-9193",
+          "telefone": "(12) 98820-1858",
           "foto": ""
         },
         {
-          "nome": "Valdeci Donizeti",
+          "nome": "Taxista 5",
           "carro": "",
-          "telefone": "(12) 99717-7103",
-          "foto": ""
-        },
-        {
-          "nome": "Délcio",
-          "carro": "",
-          "telefone": "(12) 99770-3803",
+          "telefone": "(12) 98820-1858",
           "foto": ""
         }
       ]
@@ -375,39 +363,33 @@ window.TAXI_DADOS = {
       "lng": "-45.5801103",
       "taxistas": [
         {
-          "nome": "Augusto",
+          "nome": "Taxista 1",
           "carro": "",
-          "telefone": "(12) 99158-5159",
+          "telefone": "(12) 98820-1858",
           "foto": ""
         },
         {
-          "nome": "Cleber",
+          "nome": "Taxista 2",
           "carro": "",
-          "telefone": "(12) 99733-9243",
+          "telefone": "(12) 98820-1858",
           "foto": ""
         },
         {
-          "nome": "Eliezer",
+          "nome": "Taxista 3",
           "carro": "",
-          "telefone": "(12) 99646-4291",
+          "telefone": "(12) 98820-1858",
           "foto": ""
         },
         {
-          "nome": "Geraldo",
+          "nome": "Taxista 4",
           "carro": "",
-          "telefone": "(12) 99773-3279",
+          "telefone": "(12) 98820-1858",
           "foto": ""
         },
         {
-          "nome": "Hélcio",
+          "nome": "Taxista 5",
           "carro": "",
-          "telefone": "(12) 99657-3047",
-          "foto": ""
-        },
-        {
-          "nome": "Luiz Fernando",
-          "carro": "",
-          "telefone": "(12) 99610-7594",
+          "telefone": "(12) 98820-1858",
           "foto": ""
         }
       ]
@@ -424,185 +406,62 @@ window.TAXI_DADOS = {
       "lng": "-45.5668894",
       "taxistas": [
         {
-          "nome": "Alexandre Táxi",
+          "nome": "Taxista 1",
           "carro": "",
-          "telefone": "(12) 99616-1277",
+          "telefone": "(12) 98820-1858",
           "foto": ""
         },
         {
-          "nome": "Andre Ferreira",
+          "nome": "Taxista 2",
           "carro": "",
-          "telefone": "(12) 99762-0230",
+          "telefone": "(12) 98820-1858",
           "foto": ""
         },
         {
-          "nome": "Andre Rodrigues",
+          "nome": "Taxista 3",
           "carro": "",
-          "telefone": "(12) 99666-2625",
+          "telefone": "(12) 98820-1858",
           "foto": ""
         },
         {
-          "nome": "André Alves",
+          "nome": "Taxista 4",
           "carro": "",
-          "telefone": "(12) 99793-2313",
+          "telefone": "(12) 98820-1858",
           "foto": ""
         },
         {
-          "nome": "Carina",
+          "nome": "Taxista 5",
           "carro": "",
-          "telefone": "(12) 99607-6414",
-          "foto": ""
-        },
-        {
-          "nome": "Carlinhos Táxi",
-          "carro": "",
-          "telefone": "(12) 99773-9400",
-          "foto": ""
-        },
-        {
-          "nome": "Demétrio",
-          "carro": "",
-          "telefone": "(12) 99782-8539",
-          "foto": ""
-        },
-        {
-          "nome": "Fernando",
-          "carro": "",
-          "telefone": "(12) 98172-9310",
-          "foto": ""
-        },
-        {
-          "nome": "Flávio Muniz",
-          "carro": "",
-          "telefone": "(12) 99617-4778",
-          "foto": ""
-        },
-        {
-          "nome": "Gustavo Pego Costa",
-          "carro": "",
-          "telefone": "(12) 99645-3406",
-          "foto": ""
-        },
-        {
-          "nome": "Jeferson Rodrigues",
-          "carro": "",
-          "telefone": "(12) 99716-3393",
-          "foto": ""
-        },
-        {
-          "nome": "João",
-          "carro": "",
-          "telefone": "(12) 99774-3434",
-          "foto": ""
-        },
-        {
-          "nome": "Jocil Tavares",
-          "carro": "",
-          "telefone": "(12) 99746-1137",
-          "foto": ""
-        },
-        {
-          "nome": "Marcelo",
-          "carro": "",
-          "telefone": "(12) 99785-3044",
-          "foto": ""
-        },
-        {
-          "nome": "Messias Pego",
-          "carro": "",
-          "telefone": "(12) 99774-3044",
-          "foto": ""
-        },
-        {
-          "nome": "Osmar",
-          "carro": "",
-          "telefone": "(12) 99785-8917",
-          "foto": ""
-        },
-        {
-          "nome": "Rafael Bálsamo",
-          "carro": "",
-          "telefone": "(12) 99797-2164",
-          "foto": ""
-        },
-        {
-          "nome": "Rafael Willian",
-          "carro": "",
-          "telefone": "(12) 99637-7423",
-          "foto": ""
-        },
-        {
-          "nome": "Renaldo Pego Costa",
-          "carro": "",
-          "telefone": "(12) 99783-1098",
-          "foto": ""
-        },
-        {
-          "nome": "Rodolfo Aquino",
-          "carro": "",
-          "telefone": "(12) 99147-9955",
-          "foto": ""
-        },
-        {
-          "nome": "Silvio",
-          "carro": "",
-          "telefone": "(12) 97405-7400",
-          "foto": ""
-        },
-        {
-          "nome": "Thamys (aux)",
-          "carro": "",
-          "telefone": "(12) 99677-0453",
-          "foto": ""
-        },
-        {
-          "nome": "Guilherme (aux)",
-          "carro": "",
-          "telefone": "(12) 99720-9159",
-          "foto": ""
-        },
-        {
-          "nome": "Zeca",
-          "carro": "",
-          "telefone": "(12) 99747-4015",
+          "telefone": "(12) 98820-1858",
           "foto": ""
         }
       ]
     }
   ],
-
-  // Página de pagamento da mensalidade dos taxistas (endereço: /#/pagamento, sem link no site)
-  pagamento: {
-    chavePix: "henriqueromeo97@gmail.com",
-    nomeRecebedor: "TaxiCampos",      // aparece no QR Code; o banco mostra o nome real da conta na confirmação
-    cidadeRecebedor: "Campos Jordao",   // máximo de 15 letras, sem acento (padrão do Pix)
-    valor: "20.00",
-    descricao: "Mensalidade TaxiCampos",
-    identificador: "TAXICAMPOS",        // aparece no extrato do banco; só letras e números
-    whatsappComprovante: "(12) 98820-1858"
+  "pagamento": {
+    "chavePix": "henriqueromeo97@gmail.com",
+    "nomeRecebedor": "TaxiCampos",
+    "cidadeRecebedor": "Campos Jordao",
+    "valor": "20.00",
+    "descricao": "Mensalidade TaxiCampos",
+    "identificador": "TAXICAMPOS",
+    "whatsappComprovante": "(12) 98820-1858"
   },
-
-  // Página de pagamento do apoio anual das empresas (endereço: /#/apoiador, sem link no site).
-  // Usa a mesma chave Pix e o mesmo WhatsApp da mensalidade; aqui ficam só as diferenças.
-  pagamentoApoiador: {
-    valor: "200.00",
-    descricao: "Apoio anual TaxiCampos",
-    identificador: "TAXICAMPOSAPOIO"
+  "pagamentoApoiador": {
+    "valor": "200.00",
+    "descricao": "Apoio anual TaxiCampos",
+    "identificador": "TAXICAMPOSAPOIO"
   },
-
-  // Quadradinhos "Tenha sua empresa aqui": abrem este WhatsApp com a mensagem pronta
-  contatoApoio: {
-    whatsapp: "(12) 98820-1858",
-    mensagem: "Olá! Vi o site TaxiCampos e gostaria de saber como minha empresa pode ser apoiadora do site."
+  "contatoApoio": {
+    "whatsapp": "(12) 98820-1858",
+    "mensagem": "Olá! Vi o site TaxiCampos e gostaria de saber como minha empresa pode ser apoiadora do site."
   },
-
-  // Apoiadores: aparecem na página "Apoiadores" e no rodapé do site.
-  apoiadores: [
+  "apoiadores": [
     {
-      nome: "GWG Telecom",
-      logo: "apoiadores/gwg-telecom.png",
-      descricao: "Provedor de internet em Campos do Jordão",
-      site: "https://gwgtelecom.com.br/"
+      "nome": "GWG Telecom",
+      "logo": "apoiadores/gwg-telecom.png",
+      "descricao": "Provedor de internet em Campos do Jordão",
+      "site": "https://gwgtelecom.com.br/"
     }
   ]
 };
