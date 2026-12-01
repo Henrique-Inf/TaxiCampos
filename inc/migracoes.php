@@ -14,6 +14,8 @@ function taxi_rodar_migracoes(PDO $pdo): void
     taxi_migracao($pdo, 'taxistas-exemplo-2026-12', 'taxi_migracao_taxistas_exemplo');
     taxi_migracao($pdo, 'tira-exemplos-e-robson-2026-12', 'taxi_migracao_tira_exemplos_e_robson');
     taxi_migracao($pdo, 'foto-robson-2026-12', 'taxi_migracao_foto_robson');
+    taxi_migracao($pdo, 'andre-torquato-2026-12', fn(PDO $pdo) => taxi_adicionar_taxista(
+        $pdo, 'elite', 'André Torquato', 'Gol branco', '(12) 99642-5403', 'fotos/andre-torquato.jpg'));
 }
 
 function taxi_migracao(PDO $pdo, string $nome, callable $fazer): void
@@ -111,4 +113,31 @@ function taxi_migracao_foto_robson(PDO $pdo): array
     $st = $pdo->prepare("UPDATE taxistas SET foto = 'fotos/robson-tadeu.jpg' WHERE nome = 'Robson Tadeu' AND telefone = '(12) 99605-6692'");
     $st->execute();
     return ['atualizados' => $st->rowCount(), 'em' => date('c')];
+}
+
+/*
+ * Coloca um taxista num ponto (pelo slug do ponto). Se já existir um com o
+ * mesmo telefone nesse ponto, só reativa e atualiza os dados.
+ */
+function taxi_adicionar_taxista(PDO $pdo, string $slugPonto, string $nome, string $carro, string $telefone, string $foto = ''): array
+{
+    $st = $pdo->prepare('SELECT id FROM pontos WHERE slug = ?');
+    $st->execute([$slugPonto]);
+    $pontoId = (int)$st->fetchColumn();
+    if (!$pontoId) {
+        return ['erro' => "ponto $slugPonto não encontrado"];
+    }
+    $st = $pdo->prepare('SELECT id FROM taxistas WHERE ponto_id = ? AND telefone = ? ORDER BY id LIMIT 1');
+    $st->execute([$pontoId, $telefone]);
+    $id = (int)$st->fetchColumn();
+    if ($id) {
+        $pdo->prepare('UPDATE taxistas SET nome = ?, carro = ?, foto = ?, ativo = 1 WHERE id = ?')
+            ->execute([$nome, $carro, $foto, $id]);
+        return ['atualizado' => $id, 'em' => date('c')];
+    }
+    $ordem = (int)$pdo->query('SELECT COALESCE(MAX(ordem), 0) + 1 FROM taxistas WHERE ponto_id = ' . $pontoId)->fetchColumn();
+    $pdo->prepare("INSERT INTO taxistas (ponto_id, nome, carro, telefone, whatsapp, foto, ordem, ativo)
+                   VALUES (?, ?, ?, ?, '', ?, ?, 1)")
+        ->execute([$pontoId, $nome, $carro, $telefone, $foto, $ordem]);
+    return ['criado' => (int)$pdo->lastInsertId(), 'em' => date('c')];
 }
