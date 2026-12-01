@@ -7,9 +7,12 @@
 declare(strict_types=1);
 
 require __DIR__ . '/inc/dados.php';
+require __DIR__ . '/inc/migracoes.php';
 
 try {
-    $dados = taxi_carregar_dados(taxi_db());
+    $pdo = taxi_db();
+    taxi_rodar_migracoes($pdo);
+    $dados = taxi_carregar_dados($pdo);
     $json = taxi_json_script($dados);
 } catch (Throwable $e) {
     error_log('TaxiCampos: ' . $e->getMessage());
