@@ -13,6 +13,7 @@ function taxi_rodar_migracoes(PDO $pdo): void
 {
     taxi_migracao($pdo, 'taxistas-exemplo-2026-12', 'taxi_migracao_taxistas_exemplo');
     taxi_migracao($pdo, 'tira-exemplos-e-robson-2026-12', 'taxi_migracao_tira_exemplos_e_robson');
+    taxi_migracao($pdo, 'foto-robson-2026-12', 'taxi_migracao_foto_robson');
 }
 
 function taxi_migracao(PDO $pdo, string $nome, callable $fazer): void
@@ -102,4 +103,12 @@ function taxi_migracao_tira_exemplos_e_robson(PDO $pdo): array
     }
 
     return ['exemplos_apagados' => $ids, 'toques_de_teste_apagados' => $toques, 'robson' => $robson, 'em' => date('c')];
+}
+
+/* Foto do Robson Tadeu (provisória; trocar por uma melhor depois) */
+function taxi_migracao_foto_robson(PDO $pdo): array
+{
+    $st = $pdo->prepare("UPDATE taxistas SET foto = 'fotos/robson-tadeu.jpg' WHERE nome = 'Robson Tadeu' AND telefone = '(12) 99605-6692'");
+    $st->execute();
+    return ['atualizados' => $st->rowCount(), 'em' => date('c')];
 }
