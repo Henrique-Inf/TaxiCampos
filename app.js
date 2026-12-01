@@ -363,6 +363,8 @@
   function chamadaTaxista(ponto) {
     var link = linkSerTaxista(ponto);
     if (!link) return "";
+    var valor = parseFloat(String((dados.pagamento || {}).valor || "").replace(",", "."));
+    var mensalidade = valor > 0 ? "R$ " + valor.toFixed(2).replace(".", ",") : "";
     return '<div class="sou-taxista' + (ponto ? " sou-taxista--ponto" : "") + '">' +
       "<div>" +
         '<p class="rotulo">Para taxistas</p>' +
@@ -370,6 +372,7 @@
           (ponto ? "Trabalha neste ponto e não está aqui?" : "É taxista em " + esc(dados.cidade || "Campos do Jordão") + "?") +
         "</h2>" +
         '<p class="sou-taxista__texto">Coloque seu nome, seu carro e seu WhatsApp no TaxiCampos e receba chamadas de moradores e turistas.</p>' +
+        (mensalidade ? '<p class="sou-taxista__preco">Mensalidade de <strong>' + esc(mensalidade) + "</strong>, sem taxa por corrida.</p>" : "") +
       "</div>" +
       '<a class="btn btn--whats" href="' + esc(link) + '" target="_blank" rel="noopener">' + ICONE_WHATS + "Quero estar no site</a>" +
     "</div>";
