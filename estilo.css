@@ -1216,3 +1216,5 @@ a.rodape__logo.vaga:hover { border-style: solid; border-color: var(--amarelo); c
 .sou-taxista--ponto .sou-taxista__titulo { font-size: clamp(1.8rem, 4vw, 2.8rem); }
 .sou-taxista__preco { margin: 10px 0 0; font-size: 1.05rem; color: var(--creme); }
 .sou-taxista__preco strong { color: var(--amarelo); }
+.taxista__nome-linha { display: block; }
+.taxista__nome-linha + .taxista__nome-linha { margin-top: .08em; }

@@ -271,6 +271,14 @@
     );
   }
 
+  // Nome do taxista sempre em duas linhas: primeira palavra em cima, o resto embaixo
+  function nomeEmDuasLinhas(nome) {
+    var partes = String(nome || "").trim().split(/\s+/);
+    if (partes.length < 2) return esc(partes[0] || "");
+    return '<span class="taxista__nome-linha">' + esc(partes[0]) + "</span>" +
+      '<span class="taxista__nome-linha">' + esc(partes.slice(1).join(" ")) + "</span>";
+  }
+
   function cartaoTaxista(t, ponto, mostrarPonto) {
     var foto = t.foto
       ? '<img class="foto" src="' + esc(t.foto) + '" alt="Foto de ' + esc(t.nome) + '" loading="lazy" ' +
@@ -285,7 +293,7 @@
         '<div class="taxista__topo">' +
           foto +
           '<div class="taxista__info">' +
-            '<h3 class="taxista__nome">' + esc(t.nome) + "</h3>" +
+            '<h3 class="taxista__nome">' + nomeEmDuasLinhas(t.nome) + "</h3>" +
             '<p class="taxista__carro"><span>Carro:</span> ' + esc(t.carro || "") + "</p>" +
             (t.telefone ? '<p class="taxista__tel">' + esc(t.telefone) + "</p>" : "") +
             (mostrarPonto && ponto
