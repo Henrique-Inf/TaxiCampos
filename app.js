@@ -349,6 +349,32 @@
     return "https://wa.me/" + n + "?text=" + encodeURIComponent(msg);
   }
 
+  // Taxista que quer aparecer no site: abre o WhatsApp do TaxiCampos com a mensagem pronta
+  function linkSerTaxista(ponto) {
+    var c = dados.contatoApoio || {};
+    var n = numeroInternacional(c.whatsapp);
+    if (!n) return "";
+    var msg = ponto
+      ? "Olá! Sou taxista do " + ponto.nome + " (Ponto " + ponto.numero + ") e quero estar no site TaxiCampos."
+      : "Olá! Sou taxista em " + (dados.cidade || "Campos do Jordão") + " e quero estar no site TaxiCampos.";
+    return "https://wa.me/" + n + "?text=" + encodeURIComponent(msg);
+  }
+
+  function chamadaTaxista(ponto) {
+    var link = linkSerTaxista(ponto);
+    if (!link) return "";
+    return '<div class="sou-taxista' + (ponto ? " sou-taxista--ponto" : "") + '">' +
+      "<div>" +
+        '<p class="rotulo">Para taxistas</p>' +
+        '<h2 class="display sou-taxista__titulo">' +
+          (ponto ? "Trabalha neste ponto e não está aqui?" : "É taxista em " + esc(dados.cidade || "Campos do Jordão") + "?") +
+        "</h2>" +
+        '<p class="sou-taxista__texto">Coloque seu nome, seu carro e seu WhatsApp no TaxiCampos e receba chamadas de moradores e turistas.</p>' +
+      "</div>" +
+      '<a class="btn btn--whats" href="' + esc(link) + '" target="_blank" rel="noopener">' + ICONE_WHATS + "Quero estar no site</a>" +
+    "</div>";
+  }
+
   // Quantas vagas mostrar: completa a grade (múltiplo de "colunas"), com pelo menos "minimo" vagas
   function quantasVagas(total, alvo, minimo, colunas) {
     var v = Math.max(alvo - total, minimo);
@@ -460,7 +486,8 @@
             : "<li><b>2</b><h3>Escolha o taxista</h3><p>Cada ponto mostra os taxistas que trabalham ali, com nome e telefone.</p></li>" +
               "<li><b>3</b><h3>Chame</h3><p>Toque no WhatsApp e a mensagem já vai pronta. Ou ligue direto.</p></li>") +
         "</ol>" +
-      "</section>";
+      "</section>" +
+      '<section class="secao">' + chamadaTaxista(null) + "</section>";
 
     var campo = document.getElementById("busca");
     var resultados = document.getElementById("resultados");
@@ -606,6 +633,7 @@
           ? '<div class="grade-taxistas">' +
             taxistas.map(function (t) { return cartaoTaxista(t, ponto, false); }).join("") + "</div>"
           : '<p class="vazio">Nenhum taxista cadastrado neste ponto.</p>') +
+        chamadaTaxista(ponto) +
       "</section>";
   }
 
