@@ -156,7 +156,7 @@ window.TAXI_DADOS = {
           "nome": "Caio Lúcio",
           "carro": "Spin cinza chumbo, 7 lugares",
           "telefone": "(12) 99766-7846",
-          "foto": ""
+          "foto": "fotos/caio-lucio.jpg"
         }
       ]
     },

@@ -2,6 +2,13 @@ import json, html, sys
 from playwright.sync_api import sync_playwright
 F = "/home/claude/taxicampos/fontes/"
 taxistas = json.load(open("taxistas.json"))
+import os, re
+def foto_html(t):
+    arq = f"/home/claude/posts/foto-{t['arquivo']}.jpg"
+    if os.path.exists(arq):
+        return f'<img class="foto" src="file://{arq}" alt="">'
+    ini = "".join(p[0] for p in re.findall(r"[^\W\d_]+", t["nome"])[:2]).upper()
+    return f'<div class="foto foto--ini">{html.escape(ini)}</div>'
 def post(t):
     e = html.escape
     partes = t["nome"].split()
@@ -20,6 +27,7 @@ html,body{{margin:0}}
 .cidade{{font-weight:700;font-size:22px;letter-spacing:.1em;text-transform:uppercase}}
 .selo{{display:inline-block;background:#0E0D0B;color:#FFC400;font-weight:700;font-size:26px;letter-spacing:.14em;text-transform:uppercase;padding:14px 28px;border-radius:999px}}
 .foto{{width:400px;height:400px;border-radius:50%;object-fit:cover;border:12px solid #0E0D0B;box-shadow:0 0 0 10px #FFFFFF}}
+.foto--ini{{box-sizing:border-box;background:#0E0D0B;color:#FFC400;display:grid;place-items:center;font-family:B;font-weight:900;font-size:190px;line-height:1}}
 .nome{{font-family:B;font-weight:900;text-transform:uppercase;line-height:.92;margin:0}}
 .nome span{{display:block}}
 .nome span+span{{margin-top:.16em}}
@@ -32,7 +40,7 @@ html,body{{margin:0}}
 </style></head><body><div class="p"><div class="x"></div><div class="c">
 <div class="topo"><div class="marca"><i></i>TaxiCampos</div><div class="cidade">Campos do Jordão</div></div>
 <div class="selo">Novo taxista no site</div>
-<img class="foto" src="file:///home/claude/posts/foto-{t['arquivo']}.jpg" alt="">
+{foto_html(t)}
 <h1 class="nome" id="nome"><span>{e(l1)}</span>{f'<span>{e(l2)}</span>' if l2 else ''}</h1>
 <div class="info"><div>Ponto {e(t['numero'])} · <b>{e(t['ponto'])}</b> &nbsp;|&nbsp; Carro: <b>{e(t['carro'])}</b></div></div>
 <div class="tel">{e(t['telefone'])}</div>
