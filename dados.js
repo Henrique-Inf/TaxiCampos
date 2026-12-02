@@ -151,6 +151,12 @@ window.TAXI_DADOS = {
           "carro": "Onix Sedan prata",
           "telefone": "(12) 99605-6692",
           "foto": "fotos/robson-tadeu.jpg"
+        },
+        {
+          "nome": "Caio Lúcio",
+          "carro": "Spin cinza chumbo, 7 lugares",
+          "telefone": "(12) 99766-7846",
+          "foto": ""
         }
       ]
     },
